@@ -90,11 +90,11 @@ a:hover { text-decoration: underline; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
-/* ── Markdown from agent responses ──────────────────────────── */
+/* ── Markdown from agent responses (rendered on the dark AI panel) ── */
 .markdown-body h1, .markdown-body h2, .markdown-body h3 {
   font-size: 12px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: #c6c6c6;
   margin: 14px 0 4px;
   letter-spacing: 0.01em;
   text-transform: none;
@@ -106,17 +106,18 @@ a:hover { text-decoration: underline; }
 .markdown-body p:last-child { margin-bottom: 0; }
 .markdown-body ul, .markdown-body ol { padding-left: 18px; margin-bottom: 8px; }
 .markdown-body li { margin-bottom: 3px; }
-.markdown-body strong { font-weight: 600; color: var(--text-primary); }
+.markdown-body strong { font-weight: 600; color: #f4f4f4; }
 .markdown-body code {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
+  background: #333333;
+  border: 1px solid #525252;
   border-radius: 3px;
   padding: 1px 5px;
   font-size: 12px;
+  color: #f4f4f4;
 }
 .markdown-body blockquote {
-  border-left: 3px solid var(--purple-mid);
+  border-left: 3px solid #be95ff;
   padding-left: 12px;
-  color: var(--text-secondary);
+  color: #c6c6c6;
   margin: 8px 0;
 }
