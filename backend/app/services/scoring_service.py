@@ -67,12 +67,17 @@ def score_account(
 
     # -- IBM existing spend --
     ibm_spend = float(account_data.get("ibm_spend_23_26") or 0)
+    account_status = (account_data.get("status") or "").lower()
+    sub_status = (account_data.get("sub_status") or "").lower()
     if ibm_spend > 500_000:
         breakdown["ibm_existing_spend"] = WEIGHTS["ibm_existing_spend"]
     elif ibm_spend > 50_000:
         breakdown["ibm_existing_spend"] = round(WEIGHTS["ibm_existing_spend"] * 0.6)
     elif ibm_spend > 0:
         breakdown["ibm_existing_spend"] = round(WEIGHTS["ibm_existing_spend"] * 0.3)
+    elif account_status == "existing":
+        # Existing IBM client with no recorded spend — still a meaningful signal
+        breakdown["ibm_existing_spend"] = round(WEIGHTS["ibm_existing_spend"] * 0.4)
     else:
         breakdown["ibm_existing_spend"] = 0
 
@@ -131,8 +136,8 @@ def score_account(
         breakdown["ibm_tech_stack"] = 0
 
     # -- White space (no IBM but clear fit) --
-    has_ibm = ibm_spend > 0 or (salesforce_data and salesforce_data.get("install_base"))
-    if not has_ibm and revenue > 500_000_000:
+    has_ibm = ibm_spend > 0 or (salesforce_data and salesforce_data.get("install_base")) or account_status == "existing"
+    if not has_ibm and (revenue > 500_000_000 or sub_status == "whitespace"):
         breakdown["white_space"] = WEIGHTS["white_space"]
     else:
         breakdown["white_space"] = 0
@@ -146,6 +151,9 @@ def score_account(
     # -- Engagement recency --
     if salesforce_data and salesforce_data.get("recent_activities"):
         breakdown["engagement_recency"] = WEIGHTS["engagement_recency"]
+    elif account_status == "existing":
+        # IBM coverage record confirms prior engagement
+        breakdown["engagement_recency"] = round(WEIGHTS["engagement_recency"] * 0.6)
     else:
         breakdown["engagement_recency"] = 0
 

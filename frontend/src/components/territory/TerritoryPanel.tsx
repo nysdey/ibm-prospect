@@ -51,7 +51,7 @@ export default function TerritoryPanel({ onLaunch }: Props) {
   return (
     <div className={styles.panel}>
       <h2 className={styles.heading}>Territory Dashboard</h2>
-      <p className={styles.sub}>North CA · Commercial &amp; Distribution · Last enriched 2 hours ago</p>
+      <p className={styles.sub}>TX South · TX North · LA · Commercial &amp; Distribution · FY2026</p>
 
       {stats && (
         <div className={styles.statRow}>
@@ -90,8 +90,9 @@ export default function TerritoryPanel({ onLaunch }: Props) {
             <tr>
               <th>Account</th>
               <th>Industry</th>
-              <th>Revenue</th>
-              <th>IBM Spend</th>
+              <th>Status</th>
+              <th>Sub-Status</th>
+              <th>Coverage</th>
               <th>Score</th>
               <th>Bucket</th>
               <th>Cadence</th>
@@ -100,16 +101,17 @@ export default function TerritoryPanel({ onLaunch }: Props) {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={8} className={styles.loadingCell}>Loading accounts...</td></tr>
+              <tr><td colSpan={9} className={styles.loadingCell}>Loading accounts...</td></tr>
             ) : accounts.length === 0 ? (
-              <tr><td colSpan={8} className={styles.loadingCell}>No accounts found. Import a CSV to get started.</td></tr>
+              <tr><td colSpan={9} className={styles.loadingCell}>No accounts found. Import a CSV to get started.</td></tr>
             ) : (
               accounts.map((acc) => (
                 <tr key={acc.id}>
                   <td className={styles.acctName}>{acc.account_name}</td>
                   <td className={styles.muted}>{acc.industry ?? '—'}</td>
-                  <td>{formatRevenue(acc.global_annual_revenue)}</td>
-                  <td>{formatSpend(acc.ibm_spend_23_26)}</td>
+                  <td className={styles.muted}>{acc.status ?? '—'}</td>
+                  <td className={styles.muted}>{acc.sub_status ?? '—'}</td>
+                  <td className={styles.muted} style={{ fontSize: '11px' }}>{acc.coverage_name ?? '—'}</td>
                   <td>
                     <div className={styles.scoreCol}>
                       <div className={styles.scoreTrack}>
@@ -149,15 +151,3 @@ export default function TerritoryPanel({ onLaunch }: Props) {
   )
 }
 
-function formatRevenue(n: number) {
-  if (n >= 1e9) return `$${(n / 1e9).toFixed(1)}B`
-  if (n >= 1e6) return `$${(n / 1e6).toFixed(0)}M`
-  if (n > 0) return `$${(n / 1e3).toFixed(0)}K`
-  return '—'
-}
-function formatSpend(n: number) {
-  if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`
-  if (n >= 1e3) return `$${(n / 1e3).toFixed(0)}K`
-  if (n > 0) return `$${n}`
-  return '—'
-}

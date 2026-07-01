@@ -25,6 +25,9 @@ export interface Account {
   cadence_bucket: 'high' | 'warm' | 'long' | 'hold'
   cadence_name: string | null
   enrichment_status: string
+  coverage_name?: string | null
+  status?: string | null
+  sub_status?: string | null
 }
 
 export interface TerritoryStats {
