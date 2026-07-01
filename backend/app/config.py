@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     # News
     news_api_key: str = ""
 
+    # IBM Cloud
+    ibm_cloud_api_key: str = ""
+    ibm_cloud_project_id: str = ""
+    ibm_cloud_iam_url: str = "https://iam.cloud.ibm.com/identity/token"
+
     # ZoomInfo
     zoominfo_client_id: str = ""
     zoominfo_client_secret: str = ""
