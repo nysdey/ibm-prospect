@@ -1,0 +1,32 @@
+.bar {
+  display: flex;
+  align-items: stretch;
+  background: var(--ibm-white);
+  border-bottom: 1px solid var(--ibm-gray-20);
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+
+.tab {
+  padding: 0 16px;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ibm-gray-70);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--ibm-black);
+  background: var(--ibm-gray-10);
+}
+
+.active {
+  color: var(--ibm-blue);
+  border-bottom-color: var(--ibm-blue);
+  font-weight: 600;
+}

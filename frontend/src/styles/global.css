@@ -1,0 +1,122 @@
+/* ── Design tokens ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Core palette — light mode default */
+  --bg-page:        #f4f4f4;
+  --bg-surface:     #ffffff;
+  --bg-subtle:      #f8f8fb;
+  --border:         #e5e5e9;
+  --border-strong:  #c8c8d0;
+
+  /* Text */
+  --text-primary:   #161616;
+  --text-secondary: #525252;
+  --text-muted:     #8d8d8d;
+  --text-on-color:  #ffffff;
+
+  /* Brand */
+  --blue:           #0f62fe;
+  --blue-hover:     #0353e9;
+  --blue-light:     #edf5ff;
+  --blue-mid:       #d0e2ff;
+  --purple:         #6929c4;
+  --purple-light:   #f3eeff;
+  --purple-mid:     #d4bbff;
+
+  /* Status */
+  --red:            #da1e28;
+  --red-light:      #fff1f1;
+  --amber:          #f59e0b;
+  --amber-light:    #fffbeb;
+  --green:          #24a148;
+  --green-light:    #defbe6;
+
+  /* Nav */
+  --nav-bg:         #161616;
+  --nav-text:       #f4f4f4;
+  --nav-muted:      #8d8d8d;
+
+  /* Sidebar — slightly off-white in light mode */
+  --sidebar-bg:     #fafafa;
+  --sidebar-border: #e5e5e9;
+  --sidebar-active: #edf5ff;
+  --sidebar-active-text: #0f62fe;
+
+  /* IBM Carbon design token aliases used in component CSS modules */
+  --ibm-white:       #ffffff;
+  --ibm-black:       #161616;
+  --ibm-gray-10:     #f4f4f4;
+  --ibm-gray-20:     #e0e0e0;
+  --ibm-gray-30:     #c6c6c6;
+  --ibm-gray-50:     #8d8d8d;
+  --ibm-gray-70:     #525252;
+  --ibm-gray-80:     #393939;
+  --ibm-gray-90:     #262626;
+  --ibm-blue:        #0f62fe;
+  --ibm-blue-hover:  #0353e9;
+  --ibm-blue-light:  #edf5ff;
+  --ibm-red:         #da1e28;
+  --ibm-red-light:   #fff1f1;
+  --ibm-yellow:      #f1c21b;
+  --ibm-yellow-light:#fcf4d6;
+  --ibm-green:       #24a148;
+  --ibm-green-light: #defbe6;
+
+  font-family: "IBM Plex Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-page);
+}
+
+body, #root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Markdown from agent responses ──────────────────────────── */
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 14px 0 4px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.markdown-body h1:first-child,
+.markdown-body h2:first-child,
+.markdown-body h3:first-child { margin-top: 0; }
+.markdown-body p { margin-bottom: 6px; }
+.markdown-body p:last-child { margin-bottom: 0; }
+.markdown-body ul, .markdown-body ol { padding-left: 18px; margin-bottom: 8px; }
+.markdown-body li { margin-bottom: 3px; }
+.markdown-body strong { font-weight: 600; color: var(--text-primary); }
+.markdown-body code {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 12px;
+}
+.markdown-body blockquote {
+  border-left: 3px solid var(--purple-mid);
+  padding-left: 12px;
+  color: var(--text-secondary);
+  margin: 8px 0;
+}
