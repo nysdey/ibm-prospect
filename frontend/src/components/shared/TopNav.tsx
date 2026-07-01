@@ -1,3 +1,4 @@
+import logoSrc from '../../assets/logo.png'
 import styles from './TopNav.module.css'
 
 export default function TopNav() {
@@ -5,11 +6,11 @@ export default function TopNav() {
     <nav className={styles.nav}>
       {/* Logo */}
       <div className={styles.logoArea}>
-        <div className={styles.logoPlaceholder}>your logo</div>
+        <img src={logoSrc} alt="IBM" className={styles.logoImg} />
       </div>
 
       {/* Product name */}
-      <span className={styles.productName}>Prospect Intelligence</span>
+      <span className={styles.productName}>IBM Prospect</span>
 
       {/* Right side */}
       <div className={styles.right}>

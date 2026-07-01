@@ -16,5 +16,5 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--ibm-gray-10);
+  background: var(--ibm-white);
 }

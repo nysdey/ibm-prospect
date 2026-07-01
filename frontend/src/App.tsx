@@ -4,7 +4,6 @@ import Sidebar from './components/shared/Sidebar'
 import AgentPanel from './components/agent/AgentPanel'
 import TerritoryPanel from './components/territory/TerritoryPanel'
 import CatalogPanel from './components/catalog/CatalogPanel'
-import TabBar from './components/shared/TabBar'
 import styles from './App.module.css'
 
 export type ActiveTab = 'agent' | 'territory' | 'catalog'
@@ -24,7 +23,6 @@ export default function App() {
       <div className={styles.shell}>
         <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
         <div className={styles.main}>
-          <TabBar activeTab={activeTab} onTabChange={setActiveTab} />
           {activeTab === 'agent' && (
             <AgentPanel prefillMessage={prefillMessage} onPrefillUsed={() => setPrefillMessage('')} />
           )}

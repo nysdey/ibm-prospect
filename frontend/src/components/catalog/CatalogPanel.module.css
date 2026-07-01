@@ -12,13 +12,17 @@
   max-width: 900px;
 }
 .card {
-  background: var(--ibm-gray-90);
-  border: 1px solid var(--ibm-gray-80);
+  background: var(--ibm-white);
+  border: 1px solid var(--ibm-gray-20);
   border-radius: 4px;
   padding: 20px;
-  color: var(--ibm-gray-10);
+  color: var(--ibm-black);
   display: flex;
   flex-direction: column;
+}
+.card:hover {
+  border-color: var(--ibm-gray-50);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 .cardTitle {
   font-size: 15px;
@@ -27,6 +31,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  color: var(--ibm-black);
 }
 .badge {
   background: var(--ibm-blue);
@@ -38,7 +43,7 @@
 }
 .cardDesc {
   font-size: 13px;
-  color: var(--ibm-gray-30);
+  color: var(--ibm-gray-70);
   margin-bottom: 12px;
   line-height: 1.5;
   flex: 1;
@@ -50,22 +55,22 @@
   margin-bottom: 14px;
 }
 .pill {
-  background: transparent;
-  border: 1px solid var(--ibm-gray-70);
+  background: var(--ibm-gray-10);
+  border: 1px solid var(--ibm-gray-20);
   border-radius: 16px;
   padding: 5px 12px;
   font-size: 12px;
-  color: var(--ibm-gray-30);
+  color: var(--ibm-gray-70);
   cursor: pointer;
   text-align: left;
   line-height: 1.4;
 }
-.pill:hover { border-color: var(--ibm-blue); color: var(--ibm-blue); }
+.pill:hover { border-color: var(--ibm-blue); color: var(--ibm-blue); background: var(--ibm-blue-light); }
 .footer {
   display: flex;
   justify-content: flex-end;
   padding-top: 10px;
-  border-top: 1px solid var(--ibm-gray-80);
+  border-top: 1px solid var(--ibm-gray-20);
 }
 .openBtn {
   color: var(--ibm-blue);
