@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import field_validator
+from pydantic import Field
 from functools import lru_cache
 import json
 
@@ -41,18 +41,16 @@ class Settings(BaseSettings):
     # App
     secret_key: str = "dev-secret-change-in-production"
     environment: str = "development"
-    cors_origins: list[str] = ["http://localhost:5173"]
+    # Stored as a plain string; cors_origins property parses it at call time.
+    # Declared as str so pydantic-settings does NOT attempt JSON-decoding it.
+    cors_origins: str = Field(default="http://localhost:5173")
 
-    @field_validator("cors_origins", mode="before")
-    @classmethod
-    def parse_cors_origins(cls, v: object) -> object:
-        """Accept a comma-separated string from .env in addition to a JSON list."""
-        if isinstance(v, str):
-            v = v.strip()
-            if v.startswith("["):
-                return json.loads(v)
-            return [origin.strip() for origin in v.split(",") if origin.strip()]
-        return v
+    def get_cors_origins(self) -> list[str]:
+        """Parse CORS_ORIGINS from .env — accepts comma-separated or JSON list."""
+        v = self.cors_origins.strip()
+        if v.startswith("["):
+            return json.loads(v)
+        return [origin.strip() for origin in v.split(",") if origin.strip()]
 
 
 @lru_cache
