@@ -62,6 +62,38 @@
   border-bottom-color: var(--blue);
 }
 
+/* Search bar */
+.searchWrap {
+  margin-left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #2a2a2a;
+  border: 1px solid #3d3d3d;
+  border-radius: 4px;
+  padding: 0 10px;
+  height: 32px;
+  width: 280px;
+}
+.searchWrap:focus-within {
+  border-color: #525252;
+}
+.searchIcon {
+  width: 14px;
+  height: 14px;
+  color: #6f6f6f;
+  flex-shrink: 0;
+}
+.searchInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #c6c6c6;
+}
+.searchInput::placeholder { color: #6f6f6f; }
+
 /* Right side */
 .right {
   margin-left: auto;

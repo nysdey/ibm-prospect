@@ -106,11 +106,6 @@
   box-shadow: 0 2px 4px rgba(28, 28, 40, 0.06), 0 10px 24px rgba(15, 98, 254, 0.08);
   transform: translateY(-2px);
 }
-.cardIcon {
-  width: 30px; height: 30px;
-  border-radius: 9px;
-  margin-bottom: 10px;
-}
 .cardTitle { font-weight: 500; font-size: 14px; margin-bottom: 6px; color: var(--ai-text); }
 .cardDesc { font-size: 12px; color: var(--ai-text-secondary); line-height: 1.5; flex: 1; }
 .cardArrow { position: absolute; bottom: 16px; right: 18px; color: var(--ai-blue); font-size: 16px; }

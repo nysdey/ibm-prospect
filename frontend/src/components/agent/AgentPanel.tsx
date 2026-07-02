@@ -14,15 +14,6 @@ const WORKFLOWS = [
   { title: 'Executive Brief', desc: '2-minute brief: situation, who you\'re meeting, why they care, IBM angle, risk, next action.', prompt: 'Give me a 2-minute executive brief before I walk into {company}.' },
 ]
 
-const CARD_GRADIENTS = [
-  'linear-gradient(135deg, #0f62fe, #8a3ffc)',
-  'linear-gradient(135deg, #8a3ffc, #ee5396)',
-  'linear-gradient(135deg, #08bdba, #0f62fe)',
-  'linear-gradient(135deg, #ee5396, #f1a300)',
-  'linear-gradient(135deg, #0f62fe, #08bdba)',
-  'linear-gradient(135deg, #f1a300, #8a3ffc)',
-]
-
 interface Props {
   prefillMessage: string
   onPrefillUsed: () => void
@@ -109,9 +100,8 @@ export default function AgentPanel({ prefillMessage, onPrefillUsed }: Props) {
             Ask me anything about an account, contact, or your territory. I'll pull from Salesforce, ZoomInfo, Seismic, and news — and give you one sharp answer.
           </p>
           <div className={styles.cards}>
-            {pagedWorkflows.map((w, i) => (
+            {pagedWorkflows.map((w) => (
               <button key={w.title} className={styles.card} onClick={() => setInput(w.prompt)}>
-                <div className={styles.cardIcon} style={{ background: CARD_GRADIENTS[(workflowPage * PAGE_SIZE + i) % CARD_GRADIENTS.length] }} />
                 <div className={styles.cardTitle}>{w.title}</div>
                 <div className={styles.cardDesc}>{w.desc}</div>
                 <span className={styles.cardArrow}>→</span>

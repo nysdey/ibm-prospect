@@ -8,7 +8,7 @@ interface Props {
 
 const TABS: { id: ActiveTab; label: string }[] = [
   { id: 'agent', label: 'Agent' },
-  { id: 'territory', label: 'Territory Dashboard' },
+  { id: 'territory', label: 'My Accounts' },
   { id: 'catalog', label: 'Workflow Catalog' },
 ]
 
